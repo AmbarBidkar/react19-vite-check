@@ -1,6 +1,6 @@
 {
   "name": "react19-vite-check",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Finds code that still builds but breaks at runtime after moving to React 19 and Vite.",
   "keywords": [
     "react",
@@ -15,6 +15,14 @@
   ],
   "license": "MIT",
   "author": "Ambar Bidkar",
+  "homepage": "https://github.com/AmbarBidkar/react19-vite-check#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AmbarBidkar/react19-vite-check.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AmbarBidkar/react19-vite-check/issues"
+  },
   "type": "module",
   "bin": {
     "react19-vite-check": "dist/cli.js"

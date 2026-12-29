@@ -1,6 +1,12 @@
 # react19-vite-check
 
+[![npm version](https://img.shields.io/npm/v/react19-vite-check.svg)](https://www.npmjs.com/package/react19-vite-check)
+[![license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/AmbarBidkar/react19-vite-check/blob/main/LICENSE)
+[![node](https://img.shields.io/badge/node-%5E22.18%20%7C%7C%20%3E%3D24.11-brightgreen.svg)](https://www.npmjs.com/package/react19-vite-check)
+
 Finds code that still builds but breaks at runtime after moving to React 19 and Vite.
+
+**[npm](https://www.npmjs.com/package/react19-vite-check)** · **[GitHub](https://github.com/AmbarBidkar/react19-vite-check)** · **[Report an Issue](https://github.com/AmbarBidkar/react19-vite-check/issues)**
 
 Moving from Create React App, or upgrading to React 19, leaves behind patterns that lint and build often accept. They fail later, when someone clicks a button or an empty cell appears. This tool looks for those patterns and explains each one.
 
@@ -76,5 +82,14 @@ const { findings: one } = checkSource('history.push("/")', "a.jsx");
 - It checks one file at a time. `defaultProps` set on a component imported from another file is not reported, because it could be a class.
 - `grid-value-params` relies on common parameter names, such as `params`.
 - It finds known patterns. A clean report does not prove that a migration is complete.
+
+## Links
+
+- **npm Package:** https://www.npmjs.com/package/react19-vite-check
+- **Source Code:** https://github.com/AmbarBidkar/react19-vite-check
+- **Issues:** https://github.com/AmbarBidkar/react19-vite-check/issues
+- **Portfolio:** https://ambar-bidkar.vercel.app
+
+## License
 
 Needs Node.js 22.18 or later in the 22 line, or 24.11 and later. MIT licensed.

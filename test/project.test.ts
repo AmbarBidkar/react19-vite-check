@@ -70,7 +70,10 @@ test("one file, only and ignore", () => {
 test("version ranges", () => expect(["^6.4.0", ">=7", "latest", "workspace:*", undefined, "npm:x@5.1.0"].map(major)).toEqual([6, 7, null, null, null, 5]));
 
 const CLI = join(process.cwd(), "dist/cli.js");
-beforeAll(() => void execFileSync("npm", ["run", "build", "--silent"]), 30_000);
+beforeAll(() => {
+  if (process.env.npm_execpath) execFileSync(process.execPath, [process.env.npm_execpath, "run", "build", "--silent"]);
+  else execFileSync(process.platform === "win32" ? "npm.cmd" : "npm", ["run", "build", "--silent"], { shell: process.platform === "win32" });
+}, 30_000);
 const cli = (...args: string[]) => spawnSync(process.execPath, [CLI, ...args], { encoding: "utf8", env: { ...process.env, NO_COLOR: "1", FORCE_COLOR: undefined } });
 
 test("command: exit codes, output and JSON", () => {
