@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterAll, beforeAll, expect, test } from "vitest";
@@ -92,7 +92,8 @@ test("command: exit codes, output and JSON", () => {
 });
 test("command: help, version, rules and mistakes", () => {
   expect(cli("--help").stdout).toContain("Usage:");
-  expect(cli("--version").stdout).toBe("0.1.0\n");
+  const { version } = JSON.parse(readFileSync(join(process.cwd(), "package.json"), "utf8"));
+  expect(cli("--version").stdout).toBe(`${version}\n`);
   expect(cli("--rules").stdout.trim().split("\n")).toHaveLength(18);
   for (const args of [["--nope"], ["missing-folder"], [".", "."], ["--only", "nope"]]) expect(cli(...args).status, args.join(" ")).toBe(2);
 });
