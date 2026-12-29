@@ -1,0 +1,54 @@
+{
+  "name": "react19-vite-check",
+  "version": "0.1.0",
+  "description": "Finds code that still builds but breaks at runtime after moving to React 19 and Vite.",
+  "keywords": [
+    "react",
+    "react-19",
+    "vite",
+    "migration",
+    "create-react-app",
+    "cra",
+    "codemod",
+    "lint",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "Ambar Bidkar",
+  "type": "module",
+  "bin": {
+    "react19-vite-check": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": "^22.18.0 || >=24.11.0"
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@babel/parser": "^8.1.9",
+    "@babel/traverse": "^8.1.8"
+  },
+  "devDependencies": {
+    "@babel/types": "^8.1.8",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
